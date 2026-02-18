@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flyttefirma i Aarhus C. Latinerkvarteret, Frederiksbjerg, Trøjborg. Professionel flyttehjælp. Fra 1.100 kr/time. Ring 86 12 32 30.">
+  <meta property="og:title" content="Flyttefirma Aarhus C | Lokale flyttemænd i centrum">
+  <meta property="og:description" content="Dit lokale flyttefirma i Aarhus C. Vi kender smalle gader og parkeringsudfordringer.">
+  <title>Flyttefirma Aarhus C | Flytning i centrum | Ring 86 12 32 30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --primary: #0D7377; --primary-light: #14A085; --dark: #1A1A2E; --gray: #6B7280; --light: #F8FAFC; --white: #FFFFFF; --accent: #F97316; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    header { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); z-index: 1000; }
+    header .container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    nav { display: flex; gap: 2.5rem; align-items: center; }
+    nav a { color: var(--gray); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+    nav a:hover { color: var(--primary); }
+    .nav-cta { background: var(--primary); color: white !important; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; }
+    .hero { min-height: 50vh; display: flex; align-items: center; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); position: relative; overflow: hidden; padding-top: 80px; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920') center/cover; opacity: 0.15; }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-content { max-width: 700px; color: white; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+    .hero p { font-size: 1.1rem; opacity: 0.95; margin-bottom: 1.5rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 12px; font-weight: 600; font-size: 1.05rem; transition: all 0.3s ease; }
+    .btn-white { background: white; color: var(--primary); box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+    .btn-white:hover { transform: translateY(-2px); }
+    .breadcrumbs { background: var(--light); padding: 1rem 0; margin-top: 80px; }
+    .breadcrumbs a { color: var(--primary); }
+    .breadcrumbs span { color: var(--gray); margin: 0 0.5rem; }
+    section { padding: 4rem 0; }
+    .section-title { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; margin-bottom: 1.5rem; }
+    .content h2 { font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem; color: var(--primary); }
+    .content h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 0.75rem; }
+    .content p { margin-bottom: 1rem; color: var(--dark); line-height: 1.8; }
+    .content ul { margin: 1rem 0 1.5rem 1.5rem; color: var(--dark); }
+    .content li { margin-bottom: 0.5rem; line-height: 1.7; }
+    .areas-list { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0; }
+    .area-tag { background: var(--light); padding: 0.75rem 1.25rem; border-radius: 50px; font-weight: 500; }
+    .pricing-table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+    .pricing-table th, .pricing-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #E5E7EB; }
+    .pricing-table th { background: var(--light); font-weight: 600; }
+    .faq-item { margin: 1.5rem 0; padding: 1.5rem; background: var(--light); border-radius: 12px; }
+    .faq-item h4 { font-weight: 600; margin-bottom: 0.5rem; color: var(--primary); }
+    .cta { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; text-align: center; padding: 4rem 0; }
+    .cta h2 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+    footer { background: #0F0F1A; color: white; padding: 3rem 0; text-align: center; }
+    footer p { opacity: 0.6; font-size: 0.9rem; }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero { min-height: auto; padding: 6rem 0 3rem; }
+      section { padding: 3rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/" class="logo">Aarhus Flyttefirma</a>
+      <nav>
+        <a href="/">Forside</a>
+        <a href="/omraader/">Områder</a>
+        <a href="tel:86123230" class="nav-cta">86 12 32 30</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="breadcrumbs">
+    <div class="container">
+      <a href="/">Forside</a> <span>/</span> <a href="/omraader/">Områder</a> <span>/</span> Aarhus C
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Flytning i Aarhus C</h1>
+        <p>Dit lokale flyttefirma i centrum. Vi kender Latinerkvarteret, Frederiksbjerg og Trøjborg.</p>
+        <a href="tel:86123230" class="btn btn-white"><i class="fas fa-phone"></i> Ring 86 12 32 30</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="container">
+      <h2 class="section-title">Flytning i Aarhus C</h2>
+      
+      <p>Flytning i Aarhus C kræver planlægning og lokalkendskab. Smalle gader, begrænset parkering og ældre ejendomme med mange trapper kan gøre flytteprocessen udfordrende.</p>
+      
+      <h2>Vi hjælper dagligt med flytning i Aarhus C</h2>
+      
+      <div class="areas-list">
+        <span class="area-tag"><i class="fas fa-map-pin"></i> Latinerkvarteret</span>
+        <span class="area-tag"><i class="fas fa-map-pin"></i> Frederiksbjerg</span>
+        <span class="area-tag"><i class="fas fa-map-pin"></i> Trøjborg</span>
+        <span class="area-tag"><i class="fas fa-map-pin"></i> Indre By</span>
+        <span class="area-tag"><i class="fas fa-map-pin"></i> Øgadekvarteret</span>
+      </div>
+
+      <h2>Flytteservice i Aarhus C</h2>
+      <p>Vi tilbyder professionel flyttehjælp i Aarhus C til både private og virksomheder.</p>
+
+      <h3>Privatflytning i Aarhus C</h3>
+      <p>Flytning fra lejligheder og byhuse kræver erfaring med adgangsforhold og planlægning.</p>
+
+      <h3>Erhvervsflytning i Aarhus C</h3>
+      <p>Flytning af kontor eller butik kan gennemføres effektivt med minimal forstyrrelse af driften.</p>
+
+      <h3>Studieflytning i Aarhus C</h3>
+      <p>Vi hjælper mange studerende – især omkring de travle flyttedatoer 1. maj og 1. oktober.</p>
+
+      <h2>Udfordringer ved flytning i Aarhus C</h2>
+      <p>Ved flytning i Aarhus C hjælper vi med:</p>
+      <ul>
+        <li>Midlertidig parkering ved læsning</li>
+        <li>Flytning i smalle opgange</li>
+        <li>Alternativ løsning hvis elevator ikke kan bruges</li>
+        <li>Hurtig hjælp ved akut flytning</li>
+      </ul>
+
+      <h2>Priser for flytning i Aarhus C</h2>
+      <table class="pricing-table">
+        <tr>
+          <th>Ydelse</th>
+          <th>Pris</th>
+        </tr>
+        <tr>
+          <td>Hverdag (man–fre 8–16)</td>
+          <td>Fra 1.100 kr/time</td>
+        </tr>
+        <tr>
+          <td>Minimum hverdage</td>
+          <td>2 timer</td>
+        </tr>
+        <tr>
+          <td>Aften (hverdag)</td>
+          <td>1.300 kr/time</td>
+        </tr>
+        <tr>
+          <td>Weekend og helligdage</td>
+          <td>1.650 kr/time</td>
+        </tr>
+        <tr>
+          <td>Minimum weekend/helligdag</td>
+          <td>4 timer</td>
+        </tr>
+      </table>
+
+      <p>Der er mulighed for fast pris efter gratis besigtigelse. Ingen kilometertillæg ved flytning i lokalområdet.</p>
+
+      <h2>Få tilbud på flytning i Aarhus C</h2>
+      <p>Ring på <strong>86 12 32 30</strong> eller få et tilbud online hos ML Flyt. Flytteopgaven udføres af ML Flyt.</p>
+      <p><a href="https://mlflyt.dk/?utm_source=aarhus-flyttefirma.dk&utm_medium=referral&utm_campaign=geo_satellite" class="btn" style="background: var(--primary); color: white;">Få tilbud online <i class="fas fa-external-link-alt"></i></a></p>
+
+      <h2>FAQ – Flytning i Aarhus C</h2>
+      
+      <div class="faq-item">
+        <h4>Hvad koster flytning i Aarhus C?</h4>
+        <p>Flytning i Aarhus C starter fra 1.100 kr/time på hverdage. Aftenprisen er 1.300 kr/time, og weekend eller helligdage koster 1.650 kr/time.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Er der minimumstimer ved flytning?</h4>
+        <p>Ja. På hverdage er minimum 2 timer. Ved weekend og helligdage er minimum 4 timer.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Kan I hjælpe med parkering i Aarhus C?</h4>
+        <p>Ja, vi hjælper med planlægning og midlertidig parkering ved behov.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Flytter I også for studerende i Aarhus C?</h4>
+        <p>Ja, vi hjælper ofte med studieflytning – især omkring de store flyttedatoer.</p>
+      </div>
+
+      <h2>Andre områder vi hjælper med flytning</h2>
+      <p><a href="/risskov/">Risskov</a> • <a href="/viby-j/">Viby J</a> • <a href="/hojbjerg/">Højbjerg</a></p>
+    </div>
+  </section>
+
+  <!-- FORMULAR -->
+  <section style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); padding: 4rem 0;">
+    <div class="container">
+      <div style="max-width: 700px; margin: 0 auto; background: white; padding: 3rem; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);">
+        <h2 style="text-align: center; font-size: 2rem; margin-bottom: 0.5rem;">Få tilbud på flytning i Aarhus C</h2>
+        <p style="text-align: center; color: #6b7280; margin-bottom: 2rem;">Udfyld formularen - vi vender tilbage inden for 24 timer</p>
+        
+        <form id="flyt-form">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <label style="display: block; font-weight: 500; font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;">Navn *</label>
+              <input type="text" name="navn" required style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px;">
+            </div>
+            <div>
+              <label style="display: block; font-weight: 500; font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;">Telefon *</label>
+              <input type="tel" name="telefon" required style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px;">
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 500; font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;">Email</label>
+            <input type="email" name="email" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px;">
+          </div>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <label style="display: block; font-weight: 500; font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;">Flyttedato</label>
+              <input type="text" name="dato" placeholder="f.eks. 15. marts" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px;">
+            </div>
+            <div>
+              <label style="display: block; font-weight: 500; font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;">Boligtype</label>
+              <select name="bolig" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px;">
+                <option value="">Vælg...</option>
+                <option>Lejlighed</option>
+                <option>Rækkehus</option>
+                <option>Villa</option>
+                <option>Erhverv</option>
+              </select>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 500; font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;">Fra adresse</label>
+            <input type="text" name="fra" placeholder="Vej, nr, by" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px;">
+          </div>
+          
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 500; font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;">Til adresse</label>
+            <input type="text" name="til" placeholder="Vej, nr, by" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px;">
+          </div>
+          
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 500; font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;">Besked</label>
+            <textarea name="besked" rows="3" placeholder="Antal rum, særlige møbler..." style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px;"></textarea>
+          </div>
+          
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
+            <label style="flex: 1; padding: 1rem; text-align: center; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; font-weight: 500;">
+              <input type="radio" name="pristype" value="fast" checked style="display: none;"> Fast pris
+            </label>
+            <label style="flex: 1; padding: 1rem; text-align: center; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; font-weight: 500;">
+              <input type="radio" name="pristype" value="time" style="display: none;"> Timepris
+            </label>
+          </div>
+          
+          <button type="submit" style="width: 100%; padding: 1.25rem; background: linear-gradient(135deg, #0d7377 0%, #14a085 100%); color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-bottom: 0.75rem;">Få tilbud →</button>
+          <button type="button" onclick="alert('Du har valgt at bestille på time. Vi kontakter dig snarest!')" style="width: 100%; padding: 1.25rem; background: white; color: #0d7377; border: 2px solid #0d7377; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer;">Bestil på time</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Klar til at flytte i Aarhus C?</h2>
+      <p>Ring nu og få et gratis tilbud på din flytning.</p>
+      <a href="tel:86123230" class="btn btn-white"><i class="fas fa-phone"></i> Ring 86 12 32 30</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Aarhus Flyttefirma — En del af MLflyt</p>
+    </div>
+  </footer>
+</script>
+</body>
+</html>

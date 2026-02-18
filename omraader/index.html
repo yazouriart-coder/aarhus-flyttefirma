@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flyttefirma i alle Aarhus' bydele. Aarhus C, Risskov, Viby J, Højbjerg. Ring 86 12 32 30 for tilbud.">
+  <meta property="og:title" content="Flytning i Aarhus' bydele | Aarhus Flyttefirma">
+  <meta property="og:description" content="Dit lokale flyttefirma i alle Aarhus' bydele.">
+  <title>Flytning i Aarhus' bydele | Aarhus Flyttefirma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --primary: #0D7377; --primary-light: #14A085; --dark: #1A1A2E; --gray: #6B7280; --light: #F8FAFC; --white: #FFFFFF; --accent: #F97316; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    header { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); z-index: 1000; }
+    header .container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    nav { display: flex; gap: 2.5rem; align-items: center; }
+    nav a { color: var(--gray); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+    nav a:hover { color: var(--primary); }
+    .nav-cta { background: var(--primary); color: white !important; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; }
+    .nav-cta:hover { background: var(--primary-light); }
+    .hero { min-height: 60vh; display: flex; align-items: center; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); position: relative; overflow: hidden; padding-top: 80px; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920') center/cover; opacity: 0.15; }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-content { max-width: 700px; color: white; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero p { font-size: 1.2rem; opacity: 0.95; margin-bottom: 2rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 12px; font-weight: 600; font-size: 1.05rem; transition: all 0.3s ease; }
+    .btn-white { background: white; color: var(--primary); box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 15px 50px rgba(0,0,0,0.3); }
+    .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.4); }
+    .btn-outline:hover { background: white; color: var(--primary); border-color: white; }
+    section { padding: 6rem 0; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; }
+    .section-subtitle { color: var(--gray); font-size: 1.15rem; }
+    .areas { background: var(--light); }
+    .areas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+    .area-card { background: white; padding: 2.5rem; border-radius: 20px; transition: all 0.3s ease; border: 1px solid rgba(0,0,0,0.05); }
+    .area-card:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+    .area-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary); }
+    .area-card p { color: var(--gray); line-height: 1.7; margin-bottom: 1.5rem; }
+    .btn-link { color: var(--primary); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-link:hover { gap: 0.75rem; }
+    .features { background: white; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+    .feature { text-align: center; padding: 2rem; }
+    .feature i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+    .feature h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .feature p { color: var(--gray); font-size: 0.95rem; }
+    .cta { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; text-align: center; }
+    .cta h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; }
+    .cta p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem; }
+    footer { background: #0F0F1A; color: white; padding: 3rem 0; text-align: center; }
+    footer p { opacity: 0.6; font-size: 0.9rem; }
+    .footer-note { background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-top: 1rem; font-size: 0.85rem; }
+    .breadcrumbs { background: var(--light); padding: 1rem 0; margin-top: 80px; }
+    .breadcrumbs a { color: var(--primary); }
+    .breadcrumbs span { color: var(--gray); margin: 0 0.5rem; }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero { min-height: auto; padding: 7rem 0 4rem; }
+      section { padding: 4rem 0; }
+      .areas-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/" class="logo">Aarhus Flyttefirma</a>
+      <nav>
+        <a href="/">Forside</a>
+        <a href="/#ydelser">Ydelser</a>
+        <a href="/#priser">Priser</a>
+        <a href="/omraader/">Områder</a>
+        <a href="tel:86123230" class="nav-cta">86 12 32 30</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="breadcrumbs">
+    <div class="container">
+      <a href="/">Forside</a> <span>/</span> Områder
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Flytning i alle Aarhus' bydele</h1>
+        <p>Vi kender hver eneste bydel — fra brostensgaderne i Latinerkvarteret til villaerne i Skåde. Dit lokale flyttefirma i hele Aarhus.</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="tel:86123230" class="btn btn-white"><i class="fas fa-phone"></i> 86 12 32 30</a>
+          <a href="https://mlflyt.dk/?utm_source=aarhus-flyttefirma.dk&utm_medium=referral&utm_campaign=geo_satellite" class="btn btn-outline" target="_blank">Få tilbud online</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="areas">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Hvor skal du flytte?</h2>
+        <p class="section-subtitle">Vælg dit område og læs mere om flytning der — eller ring direkte på 86 12 32 30</p>
+      </div>
+      <div class="areas-grid">
+        <div class="area-card">
+          <h3><i class="fas fa-map-marker-alt"></i> Aarhus C</h3>
+          <p>Centrum, Latinerkvarteret, Frederiksbjerg og Trøjborg. Smalle gader, parkeringsudfordringer og mange trapper — vi kender dem alle.</p>
+          <a href="/aarhus-c/" class="btn-link">Læs mere om Aarhus C <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="area-card">
+          <h3><i class="fas fa-map-marker-alt"></i> Risskov</h3>
+          <p>Nord for byen med strand, skov og store familievillaer. Vi flytter i Vejlby-Risskov, Marienlund og Bellevue.</p>
+          <a href="/risskov/" class="btn-link">Læs mere om Risskov <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="area-card">
+          <h3><i class="fas fa-map-marker-alt"></i> Viby J</h3>
+          <p>Syd for centrum med Viby Torv, Langenæs og Skanderborgvej. Både studerende og familier — tæt på motorvej E45.</p>
+          <a href="/viby-j/" class="btn-link">Læs mere om Viby J <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="area-card">
+          <h3><i class="fas fa-map-marker-alt"></i> Højbjerg</h3>
+          <p>Sydlige forstad med Skåde, Holme og Beder-Malling. Eftertragtede områder med liebhavervillaer og moderne rækkehuse.</p>
+          <a href="/hojbjerg/" class="btn-link">Læs mere om Højbjerg <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Lokalkendskab der gør en forskel</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature">
+          <i class="fas fa-road"></i>
+          <h3>Vi kender vejene</h3>
+          <p>Bedste ruter, læssezoner og parkeringsmuligheder i hver bydel</p>
+        </div>
+        <div class="feature">
+          <i class="fas fa-building"></i>
+          <h3>Vi kender udfordringerne</h3>
+          <p>Trappegange, elevatorer, smalle døre — vi har set det hele</p>
+        </div>
+        <div class="feature">
+          <i class="fas fa-clock"></i>
+          <h3>Vi kender timingen</h3>
+          <p>Hvornår det er bedst at flytte i de enkelte områder</p>
+        </div>
+        <div class="feature">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Fuld forsikring</h3>
+          <p>Din flytning er dækket under hele processen</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Klar til at flytte?</h2>
+      <p>Ring nu og få et gratis og uforpligtende tilbud på din flytning.</p>
+      <a href="tel:86123230" class="btn btn-white"><i class="fas fa-phone"></i> Ring 86 12 32 30</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Aarhus Flyttefirma — En del af MLflyt</p>
+      <div class="footer-note">
+        Tlf: 86 12 32 30 | Email: info@mlflyt.dk<br>
+        Døesvej 1, 8210 Aarhus V
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

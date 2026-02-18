@@ -1,0 +1,169 @@
+<!-- LANG FORMULAR - Til område-sider (Risskov, Viby J, etc.) -->
+<style>
+  .form-omraade {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    padding: 2.5rem;
+    border-radius: 16px;
+    margin: 3rem 0;
+    color: white;
+  }
+  .form-omraade h3 {
+    color: white;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+  }
+  .form-omraade p {
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 1.5rem;
+  }
+  .form-omraade input, .form-omraade select, .form-omraade textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  .form-omraade select {
+    cursor: pointer;
+  }
+  .form-omraade button {
+    background: white;
+    color: var(--primary);
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .form-omraade button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+  .form-omraade .form-status {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    display: none;
+  }
+  .form-omraade .form-status.success {
+    background: rgba(255,255,255,0.9);
+    color: var(--primary);
+    display: block;
+  }
+  .form-omraade .form-status.error {
+    background: rgba(255,200,200,0.9);
+    color: #721c24;
+    display: block;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 600px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="form-omraade">
+  <h3>🚚 Få tilbud på flytning i <span class="omraade-navn">[OMRÅDE]</span></h3>
+  <p>Udfyld formularen og få et uforpligtende tilbud inden for 24 timer.</p>
+  
+  <form id="form-omraade">
+    <div class="form-row">
+      <input type="text" name="navn" placeholder="Dit fulde navn *" required>
+      <input type="tel" name="telefon" placeholder="Telefonnummer *" required>
+    </div>
+    
+    <div class="form-row">
+      <input type="email" name="email" placeholder="Email adresse">
+      <input type="text" name="dato" placeholder="Foretrukken flyttedato">
+    </div>
+    
+    <input type="text" name="fra" placeholder="Fra adresse (vej, nr, by) *" required>
+    <input type="text" name="til" placeholder="Til adresse (vej, nr, by) *" required>
+    
+    <div class="form-row">
+      <select name="bolig" required>
+        <option value="">Vælg boligtype *</option>
+        <option value="Lejlighed">Lejlighed</option>
+        <option value="Rækkehus">Rækkehus</option>
+        <option value="Villa">Villa</option>
+        <option value="Erhverv">Erhverv</option>
+      </select>
+      
+      <select name="elevator">
+        <option value="">Elevator?</option>
+        <option value="Ja">Ja</option>
+        <option value="Nej">Nej</option>
+        <option value="Kun i en bygning">Kun i en bygning</option>
+      </select>
+    </div>
+    
+    <textarea name="besked" placeholder="Fortæl os om din flytning - antal rum, særlige møbler, ønsker til pakning, osv." rows="4"></textarea>
+    
+    <button type="submit">📧 Send forespørgsel</button>
+  </form>
+  
+  <div id="form-status-omraade" class="form-status"></div>
+</div>
+
+<script>
+(function() {
+  const form = document.getElementById('form-omraade');
+  const status = document.getElementById('form-status-omraade');
+  
+  // Sæt område-navn automatisk fra URL
+  const omraadeNavn = document.querySelector('.omraade-navn');
+  const pathname = window.location.pathname;
+  const omraader = {
+    '/risskov/': 'Risskov',
+    '/viby-j/': 'Viby J',
+    '/hojbjerg/': 'Højbjerg',
+    '/aarhus-c/': 'Aarhus C'
+  };
+  if (omraadeNavn && omraader[pathname]) {
+    omraadeNavn.textContent = omraader[pathname];
+  }
+  
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    // Tilføj tracking info
+    data.page_url = window.location.pathname;
+    data.page_title = document.title;
+    data.omraade = omraader[pathname] || "Aarhus";
+    
+    try {
+      const res = await fetch('https://aarhus-flyttefirma-formular.mujaffa.workers.dev', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      
+      const result = await res.json();
+      
+      if (result.success) {
+        status.className = 'form-status success';
+        status.textContent = result.message;
+        form.reset();
+      } else {
+        throw new Error(result.error);
+      }
+    } catch (err) {
+      status.className = 'form-status error';
+      status.textContent = 'Der opstod en fejl. Ring til os på 86 12 32 30.';
+    }
+  });
+})();
+</script>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Få tilbud på flytning | Aarhus Flyttefirma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0d7377 0%, #14a085 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .form-container {
+      background: white;
+      padding: 3rem;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 500px;
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .logo a {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0d7377;
+      text-decoration: none;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.75rem;
+      color: #1a1a2e;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #0d7377;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    button {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #0d7377 0%, #14a085 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 0.5rem;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(13, 115, 119, 0.3);
+    }
+    .status {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      display: none;
+    }
+    .status.success {
+      display: block;
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .status.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .phone {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+    .phone a {
+      color: #0d7377;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    @media (max-width: 480px) {
+      .form-container { padding: 2rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <div class="logo">
+      <a href="/">Aarhus Flyttefirma</a>
+    </div>
+    
+    <h1>Få et uforpligtende tilbud</h1>
+    <p class="subtitle">Udfyld formularen og vi vender tilbage inden for 24 timer</p>
+    
+    <form id="tilbud-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="navn">Navn *</label>
+          <input type="text" id="navn" name="navn" required>
+        </div>
+        <div class="form-group">
+          <label for="telefon">Telefon *</label>
+          <input type="tel" id="telefon" name="telefon" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email">
+      </div>
+      
+      <div class="form-group">
+        <label for="dato">Flyttedato</label>
+        <input type="text" id="dato" name="dato" placeholder="f.eks. 15. marts 2025">
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fra">Flyttes fra</label>
+          <input type="text" id="fra" name="fra" placeholder="Adresse">
+        </div>
+        <div class="form-group">
+          <label for="til">Flyttes til</label>
+          <input type="text" id="til" name="til" placeholder="Adresse">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="bolig">Boligtype</label>
+        <select id="bolig" name="bolig">
+          <option value="">Vælg boligtype</option>
+          <option>Lejlighed</option>
+          <option>Rækkehus</option>
+          <option>Villa</option>
+          <option>Erhverv</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="besked">Besked</label>
+        <textarea id="besked" name="besked" placeholder="Fortæl os om din flytning..."></textarea>
+      </div>
+      
+      <button type="submit">Få tilbud</button>
+      <div id="status" class="status"></div>
+    </form>
+    
+    <p class="phone">Eller ring direkte: <a href="tel:86123230">86 12 32 30</a></p>
+  </div>
+
+  <script>
+    document.getElementById('tilbud-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData);
+      data.kilde = '/tilbud';
+      data.omraade = 'Tilbudsside';
+      
+      const status = document.getElementById('status');
+      const WORKER_URL = 'https://din-worker-url.workers.dev';
+      
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (res.ok) {
+          status.className = 'status success';
+          status.textContent = 'Tak for din forespørgsel! Vi vender tilbage hurtigst muligt.';
+          this.reset();
+        } else {
+          throw new Error('Server fejl');
+        }
+      } catch (err) {
+        status.className = 'status error';
+        status.textContent = 'Der opstod en fejl. Prøv igen eller ring til os.';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professionelt flyttefirma i Aarhus. Lokale flyttemænd med erfaring. Få tilbud på din flytning. Ring 86 12 32 30.">
+  <meta name="keywords" content="flyttefirma aarhus, flytning, flyttehjælp, lokalt flyttefirma">
+  <meta property="og:title" content="Flyttefirma i Aarhus | Professionel Flyttehjælp">
+  <meta property="og:description" content="Dit lokale flyttefirma i Aarhus. Erfarne flyttemænd, forsikring, garanti.">
+  <meta property="og:type" content="website">
+  <title>Flyttefirma i Aarhus | Professionel Flyttehjælp | Ring 86 12 32 30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --primary: #0D7377; --primary-light: #14A085; --dark: #1A1A2E; --gray: #6B7280; --light: #F8FAFC; --white: #FFFFFF; --accent: #F97316; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    
+    /* Header */
+    header { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); z-index: 1000; }
+    header .container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    nav { display: flex; gap: 2.5rem; align-items: center; }
+    nav a { color: var(--gray); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+    nav a:hover { color: var(--primary); }
+    .nav-cta { background: var(--primary); color: white !important; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; }
+    .nav-cta:hover { background: var(--primary-light); }
+    
+    /* Hero */
+    .hero { min-height: 100vh; display: flex; align-items: center; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920') center/cover; opacity: 0.15; }
+    .hero .container { position: relative; z-index: 1; padding-top: 80px; }
+    .hero-content { max-width: 700px; color: white; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.15); padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.875rem; font-weight: 500; margin-bottom: 2rem; backdrop-filter: blur(10px); }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+    .hero p { font-size: 1.2rem; opacity: 0.95; margin-bottom: 2.5rem; line-height: 1.7; }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 12px; font-weight: 600; font-size: 1.05rem; transition: all 0.3s ease; }
+    .btn-white { background: white; color: var(--primary); box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 15px 50px rgba(0,0,0,0.3); }
+    .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.4); }
+    .btn-outline:hover { background: white; color: var(--primary); border-color: white; }
+    .hero-trust { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .trust-pill { background: rgba(255,255,255,0.1); padding: 0.75rem 1.25rem; border-radius: 50px; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; backdrop-filter: blur(10px); }
+    
+    /* Sections */
+    section { padding: 6rem 0; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+    .section-label { color: var(--primary); font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .section-subtitle { color: var(--gray); font-size: 1.15rem; }
+    
+    /* Services */
+    .services { background: var(--light); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+    .service-card { background: white; padding: 2.5rem; border-radius: 20px; transition: all 0.3s ease; border: 1px solid rgba(0,0,0,0.05); }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+    .service-icon { width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; margin-bottom: 1.5rem; }
+    .service-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .service-card p { color: var(--gray); line-height: 1.7; margin-bottom: 1rem; }
+    .btn-link { color: var(--primary); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-link:hover { gap: 0.75rem; }
+    
+    /* Trust */
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+    .trust-card { text-align: center; padding: 2rem; }
+    .trust-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+    .trust-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .trust-card p { color: var(--gray); font-size: 0.95rem; }
+    
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+    .price-card { background: white; border-radius: 24px; padding: 2.5rem; border: 2px solid #E5E7EB; transition: all 0.3s ease; position: relative; }
+    .price-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+    .price-card.featured { border-color: var(--primary); background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%); }
+    .featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 0.5rem 1.5rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+    .price-header { text-align: center; margin-bottom: 2rem; }
+    .price-header h3 { font-size: 1.25rem; color: var(--gray); margin-bottom: 1rem; }
+    .price { font-size: 3.5rem; font-weight: 800; color: var(--dark); line-height: 1; }
+    .price span { display: block; font-size: 0.95rem; font-weight: 500; color: var(--gray); margin-top: 0.5rem; }
+    .price-features { list-style: none; margin-bottom: 2rem; }
+    .price-features li { padding: 0.75rem 0; border-bottom: 1px solid #F3F4F6; display: flex; align-items: center; gap: 0.75rem; color: var(--gray); }
+    .price-features li i { color: var(--primary); }
+    .btn-primary { background: var(--primary); color: white; width: 100%; justify-content: center; }
+    .btn-primary:hover { background: var(--primary-light); }
+    
+    /* Geo */
+    .geo { background: var(--dark); color: white; }
+    .geo .section-title { color: white; }
+    .geo .section-subtitle { color: rgba(255,255,255,0.7); }
+    .areas-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .area-tag { background: rgba(255,255,255,0.1); padding: 0.875rem 1.75rem; border-radius: 50px; font-weight: 500; transition: all 0.2s ease; display: flex; align-items: center; gap: 0.5rem; }
+    .area-tag:hover { background: var(--primary); transform: translateY(-2px); }
+    
+    /* CTA */
+    .cta { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; text-align: center; }
+    .cta h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; }
+    .cta p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem; }
+    
+    /* Footer */
+    footer { background: #0F0F1A; color: white; padding: 3rem 0; text-align: center; }
+    footer p { opacity: 0.6; font-size: 0.9rem; }
+    
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero { min-height: auto; padding: 7rem 0 4rem; }
+      .hero h1 { font-size: 2.25rem; }
+      .hero-buttons { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+      section { padding: 4rem 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .price-card.featured { order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/" class="logo">Aarhus Flyttefirma</a>
+      <nav>
+        <a href="#ydelser">Ydelser</a>
+        <a href="#priser">Priser</a>
+        <a href="#omraader">Områder</a>
+        <a href="tel:86123230" class="nav-cta">86 12 32 30</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-check-circle"></i> Lokalt flyttefirma i Aarhus
+        </div>
+        <h1>Dit lokale flyttefirma i Aarhus</h1>
+        <p>Professionel flyttehjælp når du skal flytte. Vi er et lokalt flyttefirma med base i Aarhus, og vi hjælper hver dag familier og virksomheder med at flytte trygt og effektivt.</p>
+        <div class="hero-buttons">
+          <a href="tel:86123230" class="btn btn-white"><i class="fas fa-phone"></i> 86 12 32 30</a>
+          <a href="https://mlflyt.dk/?utm_source=aarhus-flyttefirma.dk&utm_medium=referral&utm_campaign=geo_satellite" class="btn btn-outline" target="_blank">Få tilbud online</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-pill"><i class="fas fa-shield-alt"></i> Forsikret flytning</div>
+          <div class="trust-pill"><i class="fas fa-star"></i> 100% garanti</div>
+          <div class="trust-pill"><i class="fas fa-map-marker-alt"></i> Lokalt mandskab</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="ydelser">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Ydelser</div>
+        <h2 class="section-title">Komplet flyttehjælp til alle behov</h2>
+        <p class="section-subtitle">Vi tilbyder professionel flyttehjælp til både private og virksomheder i Aarhus og omegn.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-home"></i></div>
+          <h3>Privatflytning</h3>
+          <p>Skal du flytte til nyt hjem? Vi tilbyder komplet privatflytning i hele Aarhus. Vores erfarne flyttemænd sørger for at dine møbler og ejendele bliver pakket, transporteret og udpakket med største omhu.</p>
+          <a href="#" class="btn-link">Læs mere <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-building"></i></div>
+          <h3>Erhvervsflytning</h3>
+          <p>Flytning af kontor eller virksomhed kræver præcision og planlægning. Vi hjælper virksomheder i Aarhus med at flytte uden unødig nedetid.</p>
+          <a href="#" class="btn-link">Læs mere <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-box"></i></div>
+          <h3>Pakning og opbevaring</h3>
+          <p>Har du brug for hjælp til pakning? Vi tilbyder professionel pakning af dit indbo, så du kan fokusere på alt det andet ved flytningen.</p>
+          <a href="#priser" class="btn-link">Se priser <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Hvorfor vælge os</div>
+        <h2 class="section-title">Derfor vælger kunder os</h2>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Forsikret flytning</h3>
+          <p>Din flytning er fuldt forsikret. Skulle uheldet være ude, er du dækket.</p>
+        </div>
+        <div class="trust-card">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>Planlagt logistik</h3>
+          <p>Vi planlægger hver flytning ned til mindste detalje, så du slipper for stress.</p>
+        </div>
+        <div class="trust-card">
+          <i class="fas fa-users"></i>
+          <h3>Lokalt mandskab</h3>
+          <p>Vi er fra Aarhus og kender byen som vores egen lomme.</p>
+        </div>
+        <div class="trust-card">
+          <i class="fas fa-award"></i>
+          <h3>Tilfredshedsgaranti</h3>
+          <p>Vi er ikke tilfredse, før du er tilfreds. Din tryghed er vigtigst.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="priser">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Priser</div>
+        <h2 class="section-title">Transparente priser</h2>
+        <p class="section-subtitle">Alle priser er inklusiv moms. Ingen skjulte gebyrer.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-header">
+            <h3>1 Flyttemand</h3>
+            <div class="price">575 kr.<span>per time / hverdag<br>Inkl. 20 kvm flyttebil</span></div>
+          </div>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> 1 professionel flyttemand</li>
+            <li><i class="fas fa-check"></i> 20 kvm flyttebil</li>
+            <li><i class="fas fa-check"></i> Forsikring inkluderet</li>
+            <li><i class="fas fa-check"></i> Minimum 2 timer</li>
+          </ul>
+          <a href="tel:86123230" class="btn btn-primary"><i class="fas fa-phone"></i> Ring nu</a>
+        </div>
+        <div class="price-card featured">
+          <div class="featured-badge"><i class="fas fa-star"></i> Mest populær</div>
+          <div class="price-header">
+            <h3>2 Flyttemænd</h3>
+            <div class="price">1.100 kr.<span>per time / hverdag<br>Inkl. 20 kvm flyttebil</span></div>
+          </div>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> 2 professionelle flyttemænd</li>
+            <li><i class="fas fa-check"></i> 20 kvm flyttebil</li>
+            <li><i class="fas fa-check"></i> Forsikring inkluderet</li>
+            <li><i class="fas fa-check"></i> Weekend: 1.650 kr./time</li>
+          </ul>
+          <a href="tel:86123230" class="btn btn-primary"><i class="fas fa-phone"></i> Ring nu</a>
+        </div>
+        <div class="price-card">
+          <div class="price-header">
+            <h3>3 Flyttemænd</h3>
+            <div class="price">1.650 kr.<span>per time / hverdag<br>Inkl. 20 kvm flyttebil</span></div>
+          </div>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> 3 professionelle flyttemænd</li>
+            <li><i class="fas fa-check"></i> 20 kvm flyttebil</li>
+            <li><i class="fas fa-check"></i> Forsikring inkluderet</li>
+            <li><i class="fas fa-check"></i> Minimum 2 timer</li>
+          </ul>
+          <a href="tel:86123230" class="btn btn-primary"><i class="fas fa-phone"></i> Ring nu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="geo" id="omraader">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Områder</div>
+        <h2 class="section-title">Vi dækker hele Aarhus</h2>
+        <p class="section-subtitle">Uanset hvor du bor, kommer vi til dig.</p>
+      </div>
+      <div class="areas-grid">
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Aarhus C</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Risskov</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Viby J</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Højbjerg</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Åbyhøj</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Brabrand</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Egå</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Tilst</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Tranbjerg</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Lystrup</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Malling</span>
+        <span class="area-tag"><i class="fas fa-map-marker-alt"></i> Beder</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Klar til at flytte?</h2>
+      <p>Få et uforpligtende tilbud på din flytning. Vi sidder klar ved telefonen.</p>
+      <div class="hero-buttons" style="justify-content: center;">
+        <a href="tel:86123230" class="btn btn-white"><i class="fas fa-phone"></i> 86 12 32 30</a>
+        <a href="https://mlflyt.dk/?utm_source=aarhus-flyttefirma.dk&utm_medium=referral&utm_campaign=geo_satellite" class="btn btn-outline" target="_blank">Få tilbud online</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 Aarhus Flyttefirma. Alle rettigheder forbeholdes.</p>
+    </div>
+  </footer>
+
+  <!-- Schema.org markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Aarhus Flyttefirma",
+    "description": "Professionelt flyttefirma i Aarhus. Lokale flyttemænd med erfaring.",
+    "url": "https://aarhus-flyttefirma.dk",
+    "telephone": "+4586123230",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Aarhus",
+      "addressCountry": "DK"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "56.1629",
+      "longitude": "10.2039"
+    },
+    "openingHours": ["Mo-Fr 08:00-17:00", "Sa 09:00-14:00"],
+    "priceRange": "$$"
+  }
+  </script>
+</body>
+</html>
